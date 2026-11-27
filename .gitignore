@@ -1,0 +1,8 @@
+# Documentación solo local (los .md no se suben al repositorio)
+*.md
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
