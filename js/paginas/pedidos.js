@@ -568,16 +568,15 @@ export function paginaPedidos() {
           filtrosPedidos(filtros, mesas, recargar),
           crearElemento(
             'section',
-            class: 'panel panel--tabla',
-            'aria-labelledby': 'titulo-listado-pedidos',
-          },
-          crearElemento(
-            'header',
-            { class: 'panel__cabecera' },
-            crearElemento('h2', { id: 'titulo-listado-pedidos' }, 'Pedidos de sala'),
-            crearElemento('span', { class: 'contador' }, `${pedidos.length} ${pedidos.length === 1 ? 'pedido' : 'pedidos'}`),
+            { class: 'panel panel--tabla', 'aria-labelledby': 'titulo-listado-pedidos' },
+            crearElemento(
+              'header',
+              { class: 'panel__cabecera' },
+              crearElemento('h2', { id: 'titulo-listado-pedidos' }, 'Pedidos de sala'),
+              crearElemento('span', { class: 'contador' }, `${pedidos.length} ${pedidos.length === 1 ? 'pedido' : 'pedidos'}`),
+            ),
+            lista,
           ),
-          lista,
         ),
       );
     } finally {

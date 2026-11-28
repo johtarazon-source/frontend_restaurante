@@ -70,7 +70,7 @@ export function iniciarPagina({ seccion, titulo }) {
   return document.getElementById('vista');
 }
 
-export function pintarPagina(vista, construir) {
+export async function pintarPagina(vista, construir) {
   if (!vista) {
     return Promise.resolve();
   }
