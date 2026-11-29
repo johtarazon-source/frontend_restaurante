@@ -164,7 +164,7 @@ export function formatearFechaHora(fecha, hora) {
 export function precioACentavos(precio) {
   const valor = String(precio ?? '').trim();
 
-  if (!/^\d+(?:\.\d{1,2})?$/.test(valor)) {
+  if (!/^\d{1,8}(?:\.\d{1,2})?$/.test(valor)) {
     return null;
   }
 

@@ -298,8 +298,8 @@ function abrirFormularioProducto(producto = null, categorias = [], recargar) {
         tipo: 'text',
         valor: producto?.precio ?? '',
         requerido: true,
-        atributos: { inputmode: 'decimal', pattern: '\\d+(?:[.,]\\d{1,2})?', maxlength: 12, placeholder: '25000,00' },
-        ayuda: 'Valor positivo con máximo dos decimales.',
+        atributos: { inputmode: 'decimal', pattern: '\\d{1,8}(?:[.,]\\d{1,2})?', maxlength: 11, placeholder: '25000,00' },
+        ayuda: 'Valor positivo, hasta 8 dígitos enteros y 2 decimales.',
       }),
       campoSeleccion({
         nombre: 'categoria_id',
@@ -346,7 +346,7 @@ function abrirFormularioProducto(producto = null, categorias = [], recargar) {
     const centavos = precioACentavos(precio);
 
     if (centavos === null || centavos <= 0) {
-      mostrarErrores(formulario, { precio: 'El precio debe ser positivo y tener máximo dos decimales.' });
+      mostrarErrores(formulario, { precio: 'El precio debe ser positivo, tener máximo dos decimales y 8 dígitos enteros.' });
       return;
     }
 

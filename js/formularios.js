@@ -244,7 +244,7 @@ export function mostrarErrores(formulario, errores) {
   return erroresSinCampo;
 }
 
-export function manejarEnvio(formulario, alerta, accion) {
+export function manejarEnvio(formulario, alerta, accion, { textoCargando = 'Guardando…' } = {}) {
   formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     limpiarErrores(formulario, alerta);
@@ -258,7 +258,7 @@ export function manejarEnvio(formulario, alerta, accion) {
 
     if (boton) {
       boton.disabled = true;
-      boton.textContent = 'Guardando…';
+      boton.textContent = textoCargando;
     }
 
     try {

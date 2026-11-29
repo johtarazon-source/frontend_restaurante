@@ -1,8 +1,23 @@
 const TIEMPO_LIMITE_POR_DEFECTO = 12_000;
+const CONFIGURACION_API = globalThis.RESTAURANTE_CONFIG?.api ?? {};
 
-export const URL_SERVICIO_RESERVAS = 'http://127.0.0.1:8102';
-export const URL_SERVICIO_PRODUCTOS = 'http://127.0.0.1:8103';
-export const URL_SERVICIO_PEDIDOS = 'http://127.0.0.1:8104';
+export const URL_SERVICIO_AUTH = CONFIGURACION_API.auth ?? 'http://127.0.0.1:8101';
+export const URL_SERVICIO_RESERVAS = CONFIGURACION_API.reservas ?? 'http://127.0.0.1:8102';
+export const URL_SERVICIO_PRODUCTOS = CONFIGURACION_API.productos ?? 'http://127.0.0.1:8103';
+export const URL_SERVICIO_PEDIDOS = CONFIGURACION_API.pedidos ?? 'http://127.0.0.1:8104';
+
+let proveedorToken = () => null;
+let manejadorNoAutorizado = () => {};
+
+export function configurarAutenticacion({ obtenerToken, alNoAutorizado } = {}) {
+  if (typeof obtenerToken === 'function') {
+    proveedorToken = obtenerToken;
+  }
+
+  if (typeof alNoAutorizado === 'function') {
+    manejadorNoAutorizado = alNoAutorizado;
+  }
+}
 
 function limpiarMensaje(mensaje, alternativa) {
   if (typeof mensaje !== 'string') {
@@ -58,9 +73,10 @@ export class ApiError extends Error {
 }
 
 export class ApiClient {
-  constructor(baseUrl, { timeout = TIEMPO_LIMITE_POR_DEFECTO } = {}) {
+  constructor(baseUrl, { timeout = TIEMPO_LIMITE_POR_DEFECTO, manejarNoAutorizado = true } = {}) {
     this.baseUrl = baseUrl.replace(/\/$/, '');
     this.timeout = timeout;
+    this.manejarNoAutorizado = manejarNoAutorizado;
   }
 
   construirUrl(ruta, consulta = {}) {
@@ -75,7 +91,7 @@ export class ApiClient {
     return url;
   }
 
-  async solicitar(metodo, ruta, { cuerpo, consulta, timeout = this.timeout, signal } = {}) {
+  async solicitar(metodo, ruta, { cuerpo, consulta, timeout = this.timeout, signal, token } = {}) {
     const url = this.construirUrl(ruta, consulta);
     const controlador = new AbortController();
     let expiro = false;
@@ -85,17 +101,22 @@ export class ApiClient {
       controlador.abort();
     }, timeout);
 
-    const_abortarExternamente = () => controlador.abort();
+    const abortarExternamente = () => controlador.abort();
 
     if (signal) {
       if (signal.aborted) {
         controlador.abort();
       } else {
-        signal.addEventListener('abort', _abortarExternamente, { once: true });
+        signal.addEventListener('abort', abortarExternamente, { once: true });
       }
     }
 
     const cabeceras = { Accept: 'application/json' };
+    const tokenSolicitud = token !== undefined ? token : proveedorToken();
+
+    if (tokenSolicitud) {
+      cabeceras.Authorization = `Bearer ${tokenSolicitud}`;
+    }
 
     if (cuerpo !== undefined) {
       cabeceras['Content-Type'] = 'application/json';
@@ -122,7 +143,7 @@ export class ApiClient {
       throw new ApiError('No se pudo conectar con el servicio. Revise que esté disponible.', 0);
     } finally {
       clearTimeout(temporizador);
-      signal?.removeEventListener('abort', _abortarExternamente);
+      signal?.removeEventListener('abort', abortarExternamente);
     }
 
     let contenido = null;
@@ -139,6 +160,10 @@ export class ApiClient {
     const esEnvelope = esObjetoSimple(contenido) && 'ok' in contenido;
 
     if (!respuesta.ok || (esEnvelope && contenido.ok === false)) {
+      if (respuesta.status === 401 && this.manejarNoAutorizado) {
+        manejadorNoAutorizado();
+      }
+
       const mensaje = esEnvelope
         ? contenido.mensaje
         : `La solicitud falló con el estado ${respuesta.status}.`;
@@ -182,6 +207,7 @@ export class ApiClient {
   }
 }
 
+export const clienteAuth = new ApiClient(URL_SERVICIO_AUTH, { manejarNoAutorizado: false });
 export const clienteReservas = new ApiClient(URL_SERVICIO_RESERVAS);
 export const clienteProductos = new ApiClient(URL_SERVICIO_PRODUCTOS);
 export const clientePedidos = new ApiClient(URL_SERVICIO_PEDIDOS);

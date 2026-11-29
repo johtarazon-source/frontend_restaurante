@@ -18,8 +18,8 @@ import {
   precioACentavos,
 } from '../utilidades.js';
 
-function valorDe(promesa) {
-  return promesa.status === 'fulfilled' ? promesa.value : null;
+export function valorDe(promesa) {
+  return promesa.status === 'fulfilled' ? promesa.value?.data ?? null : null;
 }
 
 function errorDe(promesa) {

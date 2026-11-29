@@ -228,8 +228,11 @@ async function cargarMesasDisponibles(formulario, reserva = null) {
 
     const opciones = [];
     const mesaActual = reserva?.mesa ?? null;
+    const mesaActualDisponible = mesaActual
+      && mesaActual.estado !== 'fuera_servicio'
+      && Number(mesaActual.capacidad) >= Number(personas);
 
-    if (mesaActual) {
+    if (mesaActualDisponible) {
       opciones.push(opcionMesa(mesaActual, 'reserva actual'));
     }
 

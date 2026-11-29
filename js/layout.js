@@ -1,7 +1,8 @@
 import { crearBoton, errorServicio, panelCargando } from './componentes.js';
+import { cerrarSesion, usuarioSesion } from './sesion.js';
 import { crearElemento, formatearFecha, hoyIso } from './utilidades.js';
 
-const TITULO_APLICACION = 'Restaurante Los Araucos';
+const TITULO_APLICACION = 'Restaurante los Araucos';
 
 const SECCIONES = [
   ['inicio', 'index.html', 'Inicio'],
@@ -14,7 +15,7 @@ const SECCIONES = [
 function crearMarca() {
   return crearElemento(
     'a',
-    { class: 'marca', href: 'index.html', 'aria-label': 'Restaurante Los Araucos, ir al inicio' },
+    { class: 'marca', href: 'index.html', 'aria-label': 'Restaurante los Araucos, ir al inicio' },
     crearElemento('span', { class: 'marca__placa' },
       crearElemento('img', {
         class: 'marca__logo',
@@ -25,7 +26,7 @@ function crearMarca() {
         decoding: 'async',
       }),
     ),
-    crearElemento('span', { class: 'marca__texto' }, 'Restaurante Los Araucos'),
+    crearElemento('span', { class: 'marca__texto' }, 'Restaurante los Araucos'),
   );
 }
 
@@ -47,11 +48,61 @@ function crearNavegacion(seccion) {
   );
 }
 
+function crearSesionUsuario() {
+  const usuario = usuarioSesion();
+
+  if (!usuario) {
+    return null;
+  }
+
+  const nombre = usuario.nombre || usuario.usuario || 'Usuario';
+  const iniciales = nombre
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((palabra) => palabra[0].toUpperCase())
+    .join('');
+  const boton = crearBoton('Cerrar sesión', {
+    variante: 'texto',
+    alHacerClic: async () => {
+      boton.disabled = true;
+
+      try {
+        const resultado = await cerrarSesion();
+        const destino = resultado.revocado
+          ? 'login.html'
+          : 'login.html?logout=pendiente';
+        globalThis.location.replace(destino);
+      } catch {
+        boton.disabled = false;
+        globalThis.location.replace('login.html?logout=pendiente');
+      }
+    },
+  });
+
+  return crearElemento(
+    'div',
+    { class: 'sesion-usuario' },
+    crearElemento(
+      'span',
+      { class: 'sesion-usuario__avatar', 'aria-hidden': 'true' },
+      iniciales || 'EC',
+    ),
+    crearElemento(
+      'span',
+      { class: 'sesion-usuario__datos' },
+      crearElemento('strong', {}, nombre),
+      crearElemento('span', {}, usuario.rol || 'usuario'),
+    ),
+    boton,
+  );
+}
+
 function crearPie() {
   return crearElemento(
     'footer',
     { class: 'pie' },
-    crearElemento('span', {}, 'Restaurante Los Araucos · Operación de mesa y cocina'),
+    crearElemento('span', {}, 'Restaurante los Araucos · Operación de mesa y cocina'),
     crearElemento('span', {}, formatearFecha(hoyIso())),
   );
 }
@@ -61,7 +112,15 @@ export function iniciarPagina({ seccion, titulo }) {
 
   const cabecera = document.getElementById('cabecera');
   cabecera?.classList.add('cabecera');
-  cabecera?.replaceChildren(crearMarca(), crearNavegacion(seccion));
+  cabecera?.replaceChildren(
+    crearMarca(),
+    crearElemento(
+      'div',
+      { class: 'cabecera__acciones' },
+      crearNavegacion(seccion),
+      crearSesionUsuario(),
+    ),
+  );
 
   if (!document.querySelector('.pie')) {
     document.body.append(crearPie());

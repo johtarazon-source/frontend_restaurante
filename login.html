@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="Acceso al panel operativo de Restaurante los Araucos." />
+    <title>Iniciar sesión | Restaurante los Araucos</title>
+    <link rel="icon" href="assets/img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/index.css?v=5" />
+  </head>
+  <body class="login-pagina">
+    <a class="saltar" href="#contenido-login">Ir al formulario</a>
+    <main id="contenido-login" class="login-cuadricula" tabindex="-1">
+      <section class="login-presentacion" aria-label="Presentación de Restaurante los Araucos">
+        <div class="login-marca">
+          <span class="login-marca__placa">
+            <img src="assets/img/cuervo-oro.png" alt="" width="600" height="1008" decoding="async" />
+          </span>
+          <span class="login-marca__nombre">Restaurante los Araucos</span>
+        </div>
+        <div>
+          <p class="login-presentacion__eyebrow">Panel operativo</p>
+          <p class="login-presentacion__lema">La sala, el menú y los pedidos en un solo lugar.</p>
+          <p class="login-presentacion__descripcion">
+            Inicia sesión para administrar mesas, reservas, productos y pedidos de Restaurante los Araucos.
+          </p>
+        </div>
+        <p class="login-presentacion__nota">Acceso local para personal autorizado del restaurante.</p>
+      </section>
+
+      <section class="login-panel" aria-labelledby="titulo-formulario-login">
+        <div class="login-panel__cabecera">
+          <p class="login-panel__eyebrow">Bienvenido</p>
+          <h1 id="titulo-formulario-login">Iniciar sesión</h1>
+          <p>Usa tu usuario o correo registrado.</p>
+        </div>
+
+        <form id="formulario-login" class="formulario formulario--login" method="post">
+          <div id="alerta-login" class="alerta alerta--error" role="alert" hidden></div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="usuario">
+              Usuario o correo <span aria-hidden="true">*</span>
+            </label>
+            <input
+              class="campo__control"
+              id="usuario"
+              name="usuario"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="150"
+              required
+              autofocus
+            />
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="contrasena">
+              Contraseña <span aria-hidden="true">*</span>
+            </label>
+            <input
+              class="campo__control"
+              id="contrasena"
+              name="contrasena"
+              type="password"
+              autocomplete="current-password"
+              maxlength="255"
+              required
+            />
+          </div>
+
+          <button class="boton boton--primario login-panel__boton" type="submit">
+            Iniciar sesión
+          </button>
+        </form>
+
+        <noscript>
+          <p class="alerta alerta--error">Debe activar JavaScript para iniciar sesión.</p>
+        </noscript>
+      </section>
+    </main>
+    <script type="module" src="js/login.js?v=2"></script>
+  </body>
+</html>

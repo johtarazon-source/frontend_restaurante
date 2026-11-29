@@ -241,7 +241,7 @@ function construirVistaMesas(mesas, estadoFiltro, recargar, fijarEstado) {
           recargar();
         },
       },
-      filtroEstado(estado),
+      filtroEstado(estadoFiltro),
       crearElemento('button', { type: 'submit', class: 'boton boton--secundario' }, 'Aplicar filtro'),
     ),
     crearElemento(
