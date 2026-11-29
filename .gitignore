@@ -1,5 +1,7 @@
-# Documentación solo local (los .md no se suben al repositorio)
+# Documentación: se versionan README y docs/, pero no otros archivos Markdown.
 *.md
+!README.md
+!docs/*.md
 
 .DS_Store
 Thumbs.db
