@@ -1,10 +1,10 @@
-import { errorServicio } from './componentes.js';
-import { paginaInicio } from './paginas/inicio.js';
-import { paginaMesas } from './paginas/mesas.js';
-import { paginaPedidos } from './paginas/pedidos.js';
-import { paginaProductos } from './paginas/productos.js';
-import { paginaReservas } from './paginas/reservas.js';
-import { protegerRuta } from './sesion.js';
+import { errorServicio } from './componentes.js?v=3';
+import { paginaInicio } from './paginas/inicio.js?v=3';
+import { paginaMesas } from './paginas/mesas.js?v=3';
+import { paginaPedidos } from './paginas/pedidos.js?v=3';
+import { paginaProductos } from './paginas/productos.js?v=3';
+import { paginaReservas } from './paginas/reservas.js?v=3';
+import { protegerRuta } from './sesion.js?v=3';
 
 const PAGINAS = {
   inicio: paginaInicio,

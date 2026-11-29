@@ -1,6 +1,6 @@
-import { ApiError } from './api.js';
-import { icono, notificar } from './componentes.js';
-import { crearElemento } from './utilidades.js';
+import { ApiError } from './api.js?v=3';
+import { icono, notificar } from './componentes.js?v=3';
+import { crearElemento } from './utilidades.js?v=3';
 
 let contadorCampos = 0;
 let contadorErrores = 0;
@@ -204,6 +204,12 @@ export function limpiarErrores(formulario, alerta) {
 export function mostrarErrorGeneral(alerta, texto) {
   alerta.replaceChildren(icono('alerta'), crearElemento('span', {}, texto));
   alerta.hidden = false;
+
+  if (!alerta.hasAttribute('tabindex')) {
+    alerta.setAttribute('tabindex', '-1');
+  }
+
+  alerta.focus({ preventScroll: true });
 }
 
 export function mostrarErrores(formulario, errores) {

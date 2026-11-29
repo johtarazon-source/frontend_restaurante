@@ -31,11 +31,11 @@ const {
   protegerRuta,
   usuarioSesion,
   validarSesion,
-} = await import('../js/sesion.js');
+} = await import('../js/sesion.js?v=3');
 const {
   clienteReservas,
   configurarAutenticacion,
-} = await import('../js/api.js');
+} = await import('../js/api.js?v=3');
 
 test('la sesión conserva el token simple y lo elimina al cerrar sesión', () => {
   guardarSesion('token-simple', { usuario: 'admin', nombre: 'Administrador' });
@@ -72,6 +72,20 @@ test('la sesión conserva el token en memoria si sessionStorage está bloqueado'
   } finally {
     globalThis.sessionStorage = almacenamientoOriginal;
   }
+});
+
+test('una entrada corrupta se purga y no conserva una sesión en memoria', () => {
+  guardarSesion('token-valido', { usuario: 'admin' });
+  globalThis.sessionStorage.setItem(
+    'restaurante_los_araucos_sesion_v1',
+    '{json-roto',
+  );
+
+  assert.equal(obtenerToken(), null);
+  assert.equal(
+    globalThis.sessionStorage.getItem('restaurante_los_araucos_sesion_v1'),
+    null,
+  );
 });
 
 test('un logout fallido borra la sesión local e informa que faltó la revocación', async () => {

@@ -10,9 +10,13 @@ const CANDIDATOS_CHROME = [
   process.env.E2E_CHROME_PATH,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   '/usr/bin/google-chrome',
   '/usr/bin/chromium',
   '/usr/bin/chromium-browser',
+  '/usr/bin/microsoft-edge',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
 ].filter(Boolean);
 
 const CHROME = CANDIDATOS_CHROME.find((ruta) => existsSync(ruta));
@@ -166,8 +170,9 @@ async function main() {
     throw new Error('No se encontró Chrome. Configure E2E_CHROME_PATH con su ruta ejecutable.');
   }
 
-  const puertoCdp = process.env.E2E_CDP_PORT
-    ? Number(process.env.E2E_CDP_PORT)
+  const puertoSolicitado = Number(process.env.E2E_CDP_PORT);
+  const puertoCdp = Number.isInteger(puertoSolicitado) && puertoSolicitado > 0
+    ? puertoSolicitado
     : await obtenerPuertoLibre();
   const perfil = mkdtempSync(join(tmpdir(), 'araucos-cdp-'));
   const chrome = spawn(CHROME, [
@@ -303,7 +308,7 @@ async function main() {
           ruta: location.href,
           titulo: document.title,
           cuerpo: document.body.innerText.slice(0, 1200),
-          sesion: sessionStorage.getItem('elcuervo_sesion_v1'),
+          sesion: sessionStorage.getItem('restaurante_los_araucos_sesion_v1'),
           html: document.getElementById('vista')?.innerHTML.slice(0, 1200) ?? ''
         })`);
         throw new Error(`${error.message}\n${JSON.stringify(diagnostico, null, 2)}`);
@@ -340,7 +345,7 @@ async function main() {
       'botón de cierre de sesión',
     );
 
-    const token = await evaluar(`JSON.parse(sessionStorage.getItem('elcuervo_sesion_v1')).token`);
+    const token = await evaluar(`JSON.parse(sessionStorage.getItem('restaurante_los_araucos_sesion_v1')).token`);
     assert.ok(token, 'Debe existir un token en sessionStorage');
 
     const llamadasNegocio = peticiones.filter((peticion) => (
@@ -363,7 +368,7 @@ async function main() {
       'redirección después de un logout sin revocación',
     );
     await esperarCondicion(
-      async () => await evaluar('sessionStorage.getItem("elcuervo_sesion_v1") === null'),
+      async () => await evaluar('sessionStorage.getItem("restaurante_los_araucos_sesion_v1") === null'),
       'eliminación de la sesión local',
     );
     await esperarCondicion(
@@ -401,7 +406,7 @@ async function main() {
 async function evaluatingSession(evaluar) {
   return await evaluar(`(() => {
     try {
-      const sesion = JSON.parse(sessionStorage.getItem('elcuervo_sesion_v1'));
+      const sesion = JSON.parse(sessionStorage.getItem('restaurante_los_araucos_sesion_v1'));
       return typeof sesion?.token === 'string' && sesion.token.length > 0;
     } catch {
       return false;

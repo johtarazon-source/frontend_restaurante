@@ -1,6 +1,6 @@
-import { clienteAuth, configurarAutenticacion } from './api.js';
+import { clienteAuth, configurarAutenticacion } from './api.js?v=3';
 
-const CLAVE_SESION = 'elcuervo_sesion_v1';
+const CLAVE_SESION = 'restaurante_los_araucos_sesion_v1';
 const PAGINAS_PERMITIDAS = new Set([
   'index.html',
   'mesas.html',

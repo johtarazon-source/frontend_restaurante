@@ -551,14 +551,14 @@ h3 {
   padding: 0.65rem 0.75rem;
   color: var(--color-texto);
   background: var(--color-papel);
-  border: 1px solid var(--color-borde-fuerte);
+  border: 1px solid #767067;
   border-radius: 8px;
   outline: none;
   transition: border-color var(--transicion), box-shadow var(--transicion), background var(--transicion);
 }
 
 .campo__control:hover {
-  border-color: #a99b85;
+  border-color: #5f5952;
 }
 
 .campo__control:focus {
@@ -1544,10 +1544,6 @@ a.tarjeta-dato:hover {
     font-size: 0.78rem;
   }
 
-  .sesion-usuario__datos {
-    display: none;
-  }
-
   .catalogo {
     grid-template-columns: 1fr;
   }
@@ -2032,7 +2028,6 @@ a.tarjeta-dato:hover {
 .formulario--login .campo__control {
   min-height: 3.1rem;
   background: var(--color-marfil);
-  border-color: #767067;
 }
 
 .login-panel__boton {

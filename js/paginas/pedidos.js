@@ -1,4 +1,4 @@
-import { clientePedidos, clienteProductos, clienteReservas } from '../api.js';
+import { clientePedidos, clienteProductos, clienteReservas } from '../api.js?v=3';
 import {
   crearBoton,
   errorServicio,
@@ -6,7 +6,7 @@ import {
   insignia,
   notificar,
   tabla,
-} from '../componentes.js';
+} from '../componentes.js?v=3';
 import {
   alertaGeneral,
   abrirDialogo,
@@ -15,8 +15,8 @@ import {
   confirmar,
   manejarEnvio,
   mostrarErrorGeneral,
-} from '../formularios.js';
-import { iniciarPagina } from '../layout.js';
+} from '../formularios.js?v=3';
+import { iniciarPagina } from '../layout.js?v=3';
 import {
   actualizarConsulta,
   crearElemento,
@@ -28,7 +28,7 @@ import {
   hoyIso,
   leerConsulta,
   precioACentavos,
-} from '../utilidades.js';
+} from '../utilidades.js?v=3';
 
 const ESTADOS_PEDIDO = [
   ['pendiente', 'Pendiente'],
