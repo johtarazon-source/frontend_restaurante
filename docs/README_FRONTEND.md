@@ -26,6 +26,8 @@ frontend_restaurante/
 
 Se sirve con el Apache de XAMPP: `http://localhost:8080/frontend_restaurante/`.
 
-El token se conserva únicamente en `sessionStorage`. Las páginas de negocio están protegidas mediante `Authorization: Bearer <token>` y redirigen al login cuando el token falta, caduca o es revocado.
+MySQL o MariaDB debe estar levantado en `127.0.0.1:3306` con las bases `losaraucos_auth`, `losaraucos_reservas`, `losaraucos_productos` y `losaraucos_pedidos`. Sin base de datos, los servicios responden `503` y el frontend no puede iniciar sesión.
+
+El token se conserva únicamente en `sessionStorage`. Las páginas de negocio están protegidas mediante `Authorization: Bearer <token>` y redirigen al login cuando el token falta, caduca o es revocado. El backend guarda un solo token por usuario, así que un nuevo inicio de sesión revoca el de la pestaña anterior.
 
 El plan diario está en `docs/PLAN_FRONTEND.md`.
