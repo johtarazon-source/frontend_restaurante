@@ -1,4 +1,4 @@
-import { clienteReservas } from '../api.js?v=3';
+import { clienteReservas } from '../api.js?v=4';
 import {
   crearBoton,
   errorServicio,
@@ -6,21 +6,21 @@ import {
   insignia,
   notificar,
   tabla,
-} from '../componentes.js?v=3';
+} from '../componentes.js?v=4';
 import {
   alertaGeneral,
   abrirDialogo,
   campo,
   campoSeleccion,
   manejarEnvio,
-} from '../formularios.js?v=3';
-import { iniciarPagina } from '../layout.js?v=3';
+} from '../formularios.js?v=4';
+import { iniciarPagina } from '../layout.js?v=4';
 import {
   actualizarConsulta,
   crearElemento,
   leerConsulta,
   pluralizar,
-} from '../utilidades.js?v=3';
+} from '../utilidades.js?v=4';
 
 const ESTADOS = [
   ['disponible', 'Disponible'],

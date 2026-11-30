@@ -31,11 +31,11 @@ const {
   protegerRuta,
   usuarioSesion,
   validarSesion,
-} = await import('../js/sesion.js?v=3');
+} = await import('../js/sesion.js?v=4');
 const {
   clienteReservas,
   configurarAutenticacion,
-} = await import('../js/api.js?v=3');
+} = await import('../js/api.js?v=4');
 
 test('la sesión conserva el token simple y lo elimina al cerrar sesión', () => {
   guardarSesion('token-simple', { usuario: 'admin', nombre: 'Administrador' });

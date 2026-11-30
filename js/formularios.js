@@ -1,6 +1,6 @@
-import { ApiError } from './api.js?v=3';
-import { icono, notificar } from './componentes.js?v=3';
-import { crearElemento } from './utilidades.js?v=3';
+import { ApiError } from './api.js?v=4';
+import { icono, notificar } from './componentes.js?v=4';
+import { crearElemento } from './utilidades.js?v=4';
 
 let contadorCampos = 0;
 let contadorErrores = 0;

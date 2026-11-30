@@ -1,4 +1,4 @@
-import { clienteReservas } from '../api.js?v=3';
+import { clienteReservas } from '../api.js?v=4';
 import {
   crearBoton,
   errorServicio,
@@ -6,7 +6,7 @@ import {
   insignia,
   notificar,
   tabla,
-} from '../componentes.js?v=3';
+} from '../componentes.js?v=4';
 import {
   alertaGeneral,
   abrirDialogo,
@@ -17,8 +17,8 @@ import {
   ejecutarAccion,
   manejarEnvio,
   mostrarErrores,
-} from '../formularios.js?v=3';
-import { iniciarPagina } from '../layout.js?v=3';
+} from '../formularios.js?v=4';
+import { iniciarPagina } from '../layout.js?v=4';
 import {
   actualizarConsulta,
   crearElemento,
@@ -29,7 +29,7 @@ import {
   formatearHora,
   leerConsulta,
   hoyIso,
-} from '../utilidades.js?v=3';
+} from '../utilidades.js?v=4';
 
 const ESTADOS_RESERVA = [
   ['pendiente', 'Pendiente'],

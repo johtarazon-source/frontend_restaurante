@@ -1,4 +1,4 @@
-import { clienteAuth, configurarAutenticacion } from './api.js?v=3';
+import { clienteAuth, configurarAutenticacion } from './api.js?v=4';
 
 const CLAVE_SESION = 'restaurante_los_araucos_sesion_v1';
 const PAGINAS_PERMITIDAS = new Set([

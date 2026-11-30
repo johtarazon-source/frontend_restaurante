@@ -1,4 +1,4 @@
-import { crearElemento, crearElementoSvg } from './utilidades.js?v=3';
+import { crearElemento, crearElementoSvg } from './utilidades.js?v=4';
 
 const TRAZOS_ICONOS = {
   exito: ['M20 6 9 17l-5-5'],

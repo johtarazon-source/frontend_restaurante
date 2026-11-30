@@ -1,4 +1,4 @@
-import { clienteProductos } from '../api.js?v=3';
+import { clienteProductos } from '../api.js?v=4';
 import {
   crearBoton,
   errorServicio,
@@ -6,7 +6,7 @@ import {
   insignia,
   notificar,
   tabla,
-} from '../componentes.js?v=3';
+} from '../componentes.js?v=4';
 import {
   alertaGeneral,
   abrirDialogo,
@@ -18,8 +18,8 @@ import {
   ejecutarAccion,
   manejarEnvio,
   mostrarErrores,
-} from '../formularios.js?v=3';
-import { iniciarPagina } from '../layout.js?v=3';
+} from '../formularios.js?v=4';
+import { iniciarPagina } from '../layout.js?v=4';
 import {
   actualizarConsulta,
   crearElemento,
@@ -27,7 +27,7 @@ import {
   formatearPrecio,
   leerConsulta,
   precioACentavos,
-} from '../utilidades.js?v=3';
+} from '../utilidades.js?v=4';
 
 function panelCategorias(categorias, error, recargar) {
   if (error) {

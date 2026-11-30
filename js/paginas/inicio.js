@@ -1,12 +1,12 @@
-import { clientePedidos, clienteProductos, clienteReservas } from '../api.js?v=3';
+import { clientePedidos, clienteProductos, clienteReservas } from '../api.js?v=4';
 import {
   errorServicio,
   estadoVacio,
   insignia,
   seccionPanel,
   tarjetaDato,
-} from '../componentes.js?v=3';
-import { iniciarPagina, pintarPagina } from '../layout.js?v=3';
+} from '../componentes.js?v=4';
+import { iniciarPagina, pintarPagina } from '../layout.js?v=4';
 import {
   crearElemento,
   esMomentoFuturo,
@@ -18,7 +18,7 @@ import {
   hoyIso,
   precioACentavos,
   reservasDeFecha,
-} from '../utilidades.js?v=3';
+} from '../utilidades.js?v=4';
 
 export function valorDe(promesa) {
   return promesa.status === 'fulfilled' ? promesa.value?.data ?? null : null;

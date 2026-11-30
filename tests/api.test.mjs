@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-const { clienteReservas } = await import('../js/api.js?v=3');
+const { clienteReservas } = await import('../js/api.js?v=4');
 
 test('el cliente respeta una señal externa ya cancelada', async () => {
   const controlador = new AbortController();

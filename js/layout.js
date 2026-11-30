@@ -1,6 +1,6 @@
-import { crearBoton, errorServicio, panelCargando } from './componentes.js?v=3';
-import { cerrarSesion, usuarioSesion } from './sesion.js?v=3';
-import { crearElemento, formatearFecha, hoyIso } from './utilidades.js?v=3';
+import { crearBoton, errorServicio, panelCargando } from './componentes.js?v=4';
+import { cerrarSesion, usuarioSesion } from './sesion.js?v=4';
+import { crearElemento, formatearFecha, hoyIso } from './utilidades.js?v=4';
 
 const TITULO_APLICACION = 'Restaurante los Araucos';
 

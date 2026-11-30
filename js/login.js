@@ -1,5 +1,5 @@
-import { manejarEnvio, mostrarErrorGeneral } from './formularios.js?v=3';
-import { destinoTrasLogin, iniciarSesion, validarSesion } from './sesion.js?v=3';
+import { manejarEnvio, mostrarErrorGeneral } from './formularios.js?v=4';
+import { destinoTrasLogin, iniciarSesion, validarSesion } from './sesion.js?v=4';
 
 const formulario = document.getElementById('formulario-login');
 const alerta = document.getElementById('alerta-login');
