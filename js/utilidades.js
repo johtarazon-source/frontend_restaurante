@@ -201,6 +201,25 @@ export function pluralizar(cantidad, singular, plural) {
   return Number(cantidad) === 1 ? singular : plural;
 }
 
+/**
+ * Resuelve el nombre de una mesa para mostrarlo en la interfaz.
+ * Prefiere la mesa embebida en el recurso y, si no existe, busca en el catálogo.
+ */
+export function etiquetaMesa(mesaId, mesas, mesaConocida = null) {
+  const id = Number(mesaId);
+  const mesa = mesaConocida?.numero
+    ? mesaConocida
+    : (Number.isFinite(id) ? (mesas ?? []).find((item) => item?.numero && Number(item.id) === id) : null);
+
+  if (mesa) {
+    return `Mesa ${mesa.numero}`;
+  }
+
+  return mesaId === null || mesaId === undefined || mesaId === ''
+    ? 'Mesa sin asignar'
+    : `Mesa #${mesaId}`;
+}
+
 export function leerConsulta() {
   return new URLSearchParams(window.location.search);
 }

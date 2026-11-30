@@ -21,6 +21,7 @@ import {
   actualizarConsulta,
   crearElemento,
   esMomentoFuturo,
+  etiquetaMesa,
   fechaHoraFuturaPorDefecto,
   formatearCop,
   formatearFecha,
@@ -42,12 +43,6 @@ const ESTADOS_VALIDOS = new Set(ESTADOS_PEDIDO.map(([valor]) => valor));
 
 function totalEnCentavos(pedido) {
   return precioACentavos(pedido.total) ?? 0;
-}
-
-function etiquetaMesa(mesaId, mesas) {
-  const mesa = mesas.find((item) => item.id === Number(mesaId));
-
-  return mesa ? `Mesa ${mesa.numero}` : `Mesa #${mesaId}`;
 }
 
 function filtrosPedidos(filtros, mesas, recargar) {

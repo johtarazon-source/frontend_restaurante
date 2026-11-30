@@ -10,6 +10,7 @@ import { iniciarPagina, pintarPagina } from '../layout.js?v=3';
 import {
   crearElemento,
   esMomentoFuturo,
+  etiquetaMesa,
   formatearCop,
   formatearFecha,
   formatearFechaHora,
@@ -65,7 +66,7 @@ function filaResumen(etiqueta, valor, clase = '') {
   );
 }
 
-function lineaReserva(reserva) {
+function lineaReserva(reserva, mesas) {
   return crearElemento(
     'article',
     { class: 'linea-dato' },
@@ -73,7 +74,7 @@ function lineaReserva(reserva) {
       'div',
       { class: 'linea-dato__principal' },
       crearElemento('strong', {}, reserva.nombre_cliente),
-      crearElemento('span', {}, `${reserva.cantidad_personas} ${reserva.cantidad_personas === 1 ? 'persona' : 'personas'} · Mesa ${reserva.mesa?.numero ?? reserva.mesa_id}`),
+      crearElemento('span', {}, `${reserva.cantidad_personas} ${reserva.cantidad_personas === 1 ? 'persona' : 'personas'} · ${etiquetaMesa(reserva.mesa_id, mesas, reserva.mesa)}`),
     ),
     crearElemento(
       'div',
@@ -84,7 +85,7 @@ function lineaReserva(reserva) {
   );
 }
 
-function lineaPedido(pedido) {
+function lineaPedido(pedido, mesas) {
   const centavos = precioACentavos(pedido.total) ?? 0;
 
   return crearElemento(
@@ -94,7 +95,7 @@ function lineaPedido(pedido) {
       'div',
       { class: 'linea-dato__principal' },
       crearElemento('strong', {}, `Pedido #${pedido.id}`),
-      crearElemento('span', {}, `Mesa ${pedido.mesa_id} · ${pedido.detalles?.length ?? 0} ítems`),
+      crearElemento('span', {}, `${etiquetaMesa(pedido.mesa_id, mesas)} · ${pedido.detalles?.length ?? 0} ítems`),
     ),
     crearElemento(
       'div',
@@ -142,7 +143,7 @@ function panelMesas(mesas, error) {
   );
 }
 
-function panelReservasHoy(reservas, error) {
+function panelReservasHoy(reservas, mesas, error) {
   if (error) {
     return errorServicio('reservas', error);
   }
@@ -153,10 +154,10 @@ function panelReservasHoy(reservas, error) {
     return estadoVacio('No hay reservas para hoy', 'Las nuevas reservas aparecerán aquí.');
   }
 
-  return crearElemento('div', { class: 'lista-datos' }, lista.map(lineaReserva));
+  return crearElemento('div', { class: 'lista-datos' }, lista.map((reserva) => lineaReserva(reserva, mesas)));
 }
 
-function panelPedidosActivos(pendientes, preparando, errores) {
+function panelPedidosActivos(pendientes, preparando, mesas, errores) {
   if (errores.length > 0) {
     return errorServicio('pedidos', errores[0]);
   }
@@ -168,10 +169,10 @@ function panelPedidosActivos(pendientes, preparando, errores) {
     return estadoVacio('La cocina está al día', 'No hay pedidos pendientes ni en preparación.');
   }
 
-  return crearElemento('div', { class: 'lista-datos' }, lista.map(lineaPedido));
+  return crearElemento('div', { class: 'lista-datos' }, lista.map((pedido) => lineaPedido(pedido, mesas)));
 }
 
-function panelProximas(reservas, error) {
+function panelProximas(reservas, mesas, error) {
   if (error) {
     return errorServicio('reservas', error);
   }
@@ -197,7 +198,7 @@ function panelProximas(reservas, error) {
           'div',
           { class: 'linea-dato__principal' },
           crearElemento('strong', {}, reserva.nombre_cliente),
-          crearElemento('span', {}, `Mesa ${reserva.mesa?.numero ?? reserva.mesa_id} · ${reserva.cantidad_personas} personas`),
+          crearElemento('span', {}, `${etiquetaMesa(reserva.mesa_id, mesas, reserva.mesa)} · ${reserva.cantidad_personas} personas`),
         ),
         crearElemento(
           'div',
@@ -210,7 +211,7 @@ function panelProximas(reservas, error) {
   );
 }
 
-function panelActividad(reservas, pedidos, errorReservas, errorPedidos) {
+function panelActividad(reservas, pedidos, mesas, errorReservas, errorPedidos) {
   if (errorReservas && errorPedidos) {
     return errorServicio('actividad reciente', errorReservas);
   }
@@ -220,7 +221,7 @@ function panelActividad(reservas, pedidos, errorReservas, errorPedidos) {
     fecha: reserva.fecha,
     hora: reserva.hora,
     titulo: reserva.nombre_cliente,
-    detalle: `Mesa ${reserva.mesa?.numero ?? reserva.mesa_id}`,
+    detalle: etiquetaMesa(reserva.mesa_id, mesas, reserva.mesa),
     estado: reserva.estado,
   }));
   const actividadPedidos = (pedidos ?? []).map((pedido) => ({
@@ -228,7 +229,7 @@ function panelActividad(reservas, pedidos, errorReservas, errorPedidos) {
     fecha: pedido.fecha,
     hora: pedido.hora,
     titulo: `Pedido #${pedido.id}`,
-    detalle: `Mesa ${pedido.mesa_id}`,
+    detalle: etiquetaMesa(pedido.mesa_id, mesas),
     estado: pedido.estado,
   }));
   const actividad = [...actividadReservas, ...actividadPedidos]
@@ -334,12 +335,12 @@ function construirPanel(datos) {
       'div',
       { class: 'tablero' },
       seccionPanel('Estado de las mesas', panelMesas(mesas, errorDe(reservas.mesas)), { id: 'titulo-mesas' }),
-      seccionPanel('Reservas de hoy', panelReservasHoy(reservasHoy, errorDe(reservas.reservasHoy)), { id: 'titulo-reservas-hoy' }),
-      seccionPanel('Pedidos de cocina', panelPedidosActivos(pedidosPendientes, pedidosPreparando, [errorDe(pedidos.pendientes), errorDe(pedidos.preparando)].filter(Boolean)), { id: 'titulo-pedidos-activos' }),
-      seccionPanel('Próximas reservas', panelProximas(todasReservas, errorDe(reservas.reservas)), { id: 'titulo-proximas' }),
+      seccionPanel('Reservas de hoy', panelReservasHoy(reservasHoy, mesas, errorDe(reservas.reservasHoy)), { id: 'titulo-reservas-hoy' }),
+      seccionPanel('Pedidos de cocina', panelPedidosActivos(pedidosPendientes, pedidosPreparando, mesas, [errorDe(pedidos.pendientes), errorDe(pedidos.preparando)].filter(Boolean)), { id: 'titulo-pedidos-activos' }),
+      seccionPanel('Próximas reservas', panelProximas(todasReservas, mesas, errorDe(reservas.reservas)), { id: 'titulo-proximas' }),
       seccionPanel(
         'Actividad reciente',
-        panelActividad(todasReservas, pedidosHoy, errorDe(reservas.reservas), errorDe(pedidos.pedidosHoy)),
+        panelActividad(todasReservas, pedidosHoy, mesas, errorDe(reservas.reservas), errorDe(pedidos.pedidosHoy)),
         { id: 'titulo-actividad', clase: 'panel--ancho' },
       ),
     ),
