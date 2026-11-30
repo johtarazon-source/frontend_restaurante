@@ -246,7 +246,7 @@ function construirVistaMesas(mesas, estadoFiltro, recargar, fijarEstado) {
     ),
     crearElemento(
       'section',
-      { class: 'panel panel--tabla', 'aria-labelledby': 'titulo-listado-mesas' },
+      { class: 'panel', 'aria-labelledby': 'titulo-listado-mesas' },
       crearElemento(
         'header',
         { class: 'panel__cabecera' },

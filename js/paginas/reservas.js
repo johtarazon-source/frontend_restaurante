@@ -440,7 +440,7 @@ function construirVista(reservas, filtros, recargar) {
     filtros,
     crearElemento(
       'section',
-      { class: 'panel panel--tabla', 'aria-labelledby': 'titulo-listado-reservas' },
+      { class: 'panel', 'aria-labelledby': 'titulo-listado-reservas' },
       crearElemento(
         'header',
         { class: 'panel__cabecera' },

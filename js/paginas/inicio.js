@@ -279,7 +279,7 @@ function construirPanel(datos) {
 
   return crearElemento(
     'section',
-    { class: 'pagina pagina--inicio' },
+    { class: 'pagina' },
     crearElemento(
       'header',
       { class: 'portada' },
@@ -326,7 +326,6 @@ function construirPanel(datos) {
         etiqueta: 'Menú disponible',
         valor: productosDisponibles === null ? '—' : productosDisponibles.length,
         detalle: productosDisponibles === null ? 'Servicio no disponible' : 'Productos para pedir',
-        variante: 'neutro',
         enlace: 'productos.html?disponible=true',
       }),
     ),

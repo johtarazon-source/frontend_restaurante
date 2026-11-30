@@ -411,7 +411,7 @@ function construirVista({ categorias, productos, filtros, errores }, recargar) {
       ),
       crearElemento(
         'section',
-        { class: 'panel panel--productos', 'aria-labelledby': 'titulo-productos' },
+        { class: 'panel', 'aria-labelledby': 'titulo-productos' },
         crearElemento(
           'header',
           { class: 'panel__cabecera' },

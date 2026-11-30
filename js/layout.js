@@ -145,7 +145,7 @@ export async function pintarPagina(vista, construir) {
     vista.replaceChildren(
       crearElemento(
         'section',
-        { class: 'pagina pagina--error' },
+        { class: 'pagina' },
         crearElemento(
           'div',
           { class: 'panel-error' },

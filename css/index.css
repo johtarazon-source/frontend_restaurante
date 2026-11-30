@@ -943,6 +943,23 @@ h3 {
   color: var(--color-texto-suave);
 }
 
+/* Las confirmaciones destructivas deben distinguirse de las inocuas. */
+.dialogo--peligrosa {
+  border-color: var(--color-peligro);
+  border-top-width: 3px;
+}
+
+.dialogo--peligrosa h2 {
+  color: var(--color-peligro);
+}
+
+/* Contenedor transitorio de carga: reserva el alto para que la vista no salte. */
+.area-lista {
+  display: grid;
+  min-height: 8rem;
+  align-content: center;
+}
+
 /* Inicio y tablero */
 
 .portada {

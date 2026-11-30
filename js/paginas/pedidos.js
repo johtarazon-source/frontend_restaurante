@@ -563,7 +563,7 @@ export function paginaPedidos() {
           filtrosPedidos(filtros, mesas, recargar),
           crearElemento(
             'section',
-            { class: 'panel panel--tabla', 'aria-labelledby': 'titulo-listado-pedidos' },
+            { class: 'panel', 'aria-labelledby': 'titulo-listado-pedidos' },
             crearElemento(
               'header',
               { class: 'panel__cabecera' },
