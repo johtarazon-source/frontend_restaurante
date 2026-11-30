@@ -17,6 +17,7 @@ import {
   formatearHora,
   hoyIso,
   precioACentavos,
+  reservasDeFecha,
 } from '../utilidades.js?v=3';
 
 export function valorDe(promesa) {
@@ -28,14 +29,14 @@ function errorDe(promesa) {
 }
 
 async function cargarDatosDeReservas() {
-  const fecha = hoyIso();
-  const [mesas, reservasHoy, reservas] = await Promise.allSettled([
+  // El listado completo de reservas ya está en memoria: las de hoy se derivan de ahí
+  // y así el panel no muestra dos fuentes de verdad para el mismo dato.
+  const [mesas, reservas] = await Promise.allSettled([
     clienteReservas.get('/mesas'),
-    clienteReservas.get('/reservas', { fecha }),
     clienteReservas.get('/reservas'),
   ]);
 
-  return { mesas, reservasHoy, reservas };
+  return { mesas, reservas };
 }
 
 async function cargarDatosDeProductos() {
@@ -266,8 +267,9 @@ function construirPanel(datos) {
   const pedidos = datos.pedidos;
 
   const mesas = valorDe(reservas.mesas);
-  const reservasHoy = valorDe(reservas.reservasHoy);
-  const todasReservas = valorDe(reservas.reservas);
+  const errorReservas = errorDe(reservas.reservas);
+  const todasReservas = valorDe(reservas.reservas) ?? [];
+  const reservasHoy = errorReservas ? null : reservasDeFecha(todasReservas, hoyIso());
   const productosDisponibles = valorDe(productos.productos);
   const pedidosPendientes = valorDe(pedidos.pendientes);
   const pedidosPreparando = valorDe(pedidos.preparando);
@@ -334,12 +336,12 @@ function construirPanel(datos) {
       'div',
       { class: 'tablero' },
       seccionPanel('Estado de las mesas', panelMesas(mesas, errorDe(reservas.mesas)), { id: 'titulo-mesas' }),
-      seccionPanel('Reservas de hoy', panelReservasHoy(reservasHoy, mesas, errorDe(reservas.reservasHoy)), { id: 'titulo-reservas-hoy' }),
+      seccionPanel('Reservas de hoy', panelReservasHoy(reservasHoy, mesas, errorReservas), { id: 'titulo-reservas-hoy' }),
       seccionPanel('Pedidos de cocina', panelPedidosActivos(pedidosPendientes, pedidosPreparando, mesas, [errorDe(pedidos.pendientes), errorDe(pedidos.preparando)].filter(Boolean)), { id: 'titulo-pedidos-activos' }),
-      seccionPanel('Próximas reservas', panelProximas(todasReservas, mesas, errorDe(reservas.reservas)), { id: 'titulo-proximas' }),
+      seccionPanel('Próximas reservas', panelProximas(todasReservas, mesas, errorReservas), { id: 'titulo-proximas' }),
       seccionPanel(
         'Actividad reciente',
-        panelActividad(todasReservas, pedidosHoy, mesas, errorDe(reservas.reservas), errorDe(pedidos.pedidosHoy)),
+        panelActividad(todasReservas, pedidosHoy, mesas, errorReservas, errorDe(pedidos.pedidosHoy)),
         { id: 'titulo-actividad', clase: 'panel--ancho' },
       ),
     ),
@@ -363,7 +365,6 @@ export function paginaInicio() {
     const datos = {
       reservas: resultadoReservas.status === 'fulfilled' ? resultadoReservas.value : {
         mesas: { status: 'rejected', reason: resultadoReservas.reason },
-        reservasHoy: { status: 'rejected', reason: resultadoReservas.reason },
         reservas: { status: 'rejected', reason: resultadoReservas.reason },
       },
       productos: resultadoProductos.status === 'fulfilled' ? resultadoProductos.value : {

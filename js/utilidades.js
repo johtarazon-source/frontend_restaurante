@@ -220,6 +220,10 @@ export function etiquetaMesa(mesaId, mesas, mesaConocida = null) {
     : `Mesa #${mesaId}`;
 }
 
+export function reservasDeFecha(reservas, fecha) {
+  return (reservas ?? []).filter((reserva) => reserva.fecha === fecha);
+}
+
 export function leerConsulta() {
   return new URLSearchParams(window.location.search);
 }
