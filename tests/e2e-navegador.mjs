@@ -288,7 +288,6 @@ async function main() {
     );
 
     const paginas = [
-      ['index.html', 'La casa, en marcha'],
       ['mesas.html', 'Mesas'],
       ['reservas.html', 'Reservas'],
       ['productos.html', 'Productos'],

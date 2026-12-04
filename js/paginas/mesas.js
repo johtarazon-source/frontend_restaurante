@@ -3,18 +3,19 @@ import {
   crearBoton,
   errorServicio,
   estadoVacio,
+  icono,
   insignia,
   notificar,
   tabla,
-} from '../componentes.js?v=4';
+} from '../componentes.js?v=5';
 import {
   alertaGeneral,
   abrirDialogo,
   campo,
   campoSeleccion,
   manejarEnvio,
-} from '../formularios.js?v=4';
-import { iniciarPagina } from '../layout.js?v=4';
+} from '../formularios.js?v=5';
+import { iniciarPagina } from '../layout.js?v=5';
 import {
   actualizarConsulta,
   crearElemento,
@@ -30,6 +31,18 @@ const ESTADOS = [
 ];
 
 const ESTADOS_VALIDOS = new Set(ESTADOS.map(([valor]) => valor));
+const ICONOS_ESTADO = {
+  disponible: 'mesa',
+  reservada: 'calendario',
+  ocupada: 'grupo',
+  fuera_servicio: 'herramienta',
+};
+const DESCRIPCIONES_ESTADO = {
+  disponible: 'Listas para asignar',
+  reservada: 'Con reserva activa',
+  ocupada: 'Atendiendo clientes',
+  fuera_servicio: 'No disponibles',
+};
 
 function resumenMesas(mesas) {
   return crearElemento(
@@ -41,9 +54,17 @@ function resumenMesas(mesas) {
       return crearElemento(
         'a',
         { class: `resumen-estado resumen-estado--${estado}`, href: `mesas.html?estado=${estado}` },
-        crearElemento('span', {}, etiqueta),
+        crearElemento('span', { class: 'resumen-estado__icono', 'aria-hidden': 'true' }, icono(ICONOS_ESTADO[estado])),
+        crearElemento(
+          'span',
+          { class: 'resumen-estado__encabezado' },
+          crearElemento('span', { class: 'resumen-estado__etiqueta' }, etiqueta),
+          crearElemento('span', { class: 'resumen-estado__contexto' }, 'Estado de sala'),
+        ),
         crearElemento('strong', {}, cantidad),
         crearElemento('small', {}, pluralizar(cantidad, 'mesa', 'mesas')),
+        crearElemento('span', { class: 'resumen-estado__detalle' }, DESCRIPCIONES_ESTADO[estado]),
+        crearElemento('span', { class: 'resumen-estado__flecha', 'aria-hidden': 'true' }, icono('flecha')),
       );
     }),
   );

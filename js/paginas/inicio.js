@@ -2,11 +2,11 @@ import { clientePedidos, clienteProductos, clienteReservas } from '../api.js?v=4
 import {
   errorServicio,
   estadoVacio,
+  icono,
   insignia,
   seccionPanel,
-  tarjetaDato,
-} from '../componentes.js?v=4';
-import { iniciarPagina, pintarPagina } from '../layout.js?v=4';
+} from '../componentes.js?v=5';
+import { iniciarPagina, pintarPagina } from '../layout.js?v=5';
 import {
   crearElemento,
   esMomentoFuturo,
@@ -67,10 +67,30 @@ function filaResumen(etiqueta, valor, clase = '') {
   );
 }
 
+function tarjetaIndicador({ etiqueta, valor, detalle, variante, iconoNombre, enlace }) {
+  return crearElemento(
+    'a',
+    { class: `tarjeta-dato tarjeta-dato--${variante}`, href: enlace },
+    crearElemento(
+      'span',
+      { class: `tarjeta-dato__icono tarjeta-dato__icono--${variante}` },
+      icono(iconoNombre),
+    ),
+    crearElemento(
+      'span',
+      { class: 'tarjeta-dato__contenido' },
+      crearElemento('span', { class: 'tarjeta-dato__etiqueta' }, etiqueta),
+      crearElemento('strong', { class: 'tarjeta-dato__valor' }, valor),
+      crearElemento('span', { class: 'tarjeta-dato__detalle' }, detalle),
+    ),
+  );
+}
+
 function lineaReserva(reserva, mesas) {
   return crearElemento(
     'article',
     { class: 'linea-dato' },
+    crearElemento('span', { class: 'linea-dato__avatar', 'aria-hidden': 'true' }, icono('persona')),
     crearElemento(
       'div',
       { class: 'linea-dato__principal' },
@@ -303,31 +323,36 @@ function construirPanel(datos) {
     crearElemento(
       'div',
       { class: 'tarjetas-resumen' },
-      tarjetaDato({
+      tarjetaIndicador({
         etiqueta: 'Reservas de hoy',
         valor: reservasHoy === null ? '—' : reservasHoy.length,
         detalle: reservasHoy === null ? 'Servicio no disponible' : 'Agenda del día',
         variante: 'dorado',
+        iconoNombre: 'calendario',
         enlace: 'reservas.html?fecha=' + hoyIso(),
       }),
-      tarjetaDato({
+      tarjetaIndicador({
         etiqueta: 'Mesas libres',
         valor: mesasDisponibles === undefined ? '—' : mesasDisponibles,
         detalle: mesasDisponibles === undefined ? 'Servicio no disponible' : `de ${totalMesas} mesas`,
         variante: 'verde',
+        iconoNombre: 'mesa',
         enlace: 'mesas.html?estado=disponible',
       }),
-      tarjetaDato({
+      tarjetaIndicador({
         etiqueta: 'Cocina activa',
         valor: pedidosPendientes === null ? '—' : totalPedidosActivos,
         detalle: pedidosPendientes === null ? 'Servicio no disponible' : 'Pendientes y en preparación',
         variante: 'magenta',
+        iconoNombre: 'fuego',
         enlace: 'pedidos.html?estado=pendiente',
       }),
-      tarjetaDato({
+      tarjetaIndicador({
         etiqueta: 'Menú disponible',
         valor: productosDisponibles === null ? '—' : productosDisponibles.length,
         detalle: productosDisponibles === null ? 'Servicio no disponible' : 'Productos para pedir',
+        variante: 'azul',
+        iconoNombre: 'producto',
         enlace: 'productos.html?disponible=true',
       }),
     ),

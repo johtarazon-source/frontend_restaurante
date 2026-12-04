@@ -1,16 +1,39 @@
-import { crearBoton, errorServicio, panelCargando } from './componentes.js?v=4';
+import { crearBoton, errorServicio, icono, panelCargando } from './componentes.js?v=5';
 import { cerrarSesion, usuarioSesion } from './sesion.js?v=4';
 import { crearElemento, formatearFecha, hoyIso } from './utilidades.js?v=4';
 
 const TITULO_APLICACION = 'Restaurante los Araucos';
 
 const SECCIONES = [
-  ['inicio', 'index.html', 'Inicio'],
-  ['mesas', 'mesas.html', 'Mesas'],
-  ['reservas', 'reservas.html', 'Reservas'],
-  ['productos', 'productos.html', 'Productos'],
-  ['pedidos', 'pedidos.html', 'Pedidos'],
+  ['inicio', 'index.html', 'Inicio', 'inicio'],
+  ['mesas', 'mesas.html', 'Mesas', 'mesa'],
+  ['reservas', 'reservas.html', 'Reservas', 'calendario'],
+  ['productos', 'productos.html', 'Productos', 'producto'],
+  ['pedidos', 'pedidos.html', 'Pedidos', 'pedido'],
 ];
+
+function normalizarTexto(valor) {
+  return String(valor ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLocaleLowerCase('es');
+}
+
+export function resolverSeccion(consulta) {
+  const termino = normalizarTexto(consulta);
+
+  if (!termino) {
+    return null;
+  }
+
+  const seccion = SECCIONES.find(([, direccion, nombre]) =>
+    normalizarTexto(nombre).startsWith(termino)
+    || normalizarTexto(direccion.replace('.html', '')).startsWith(termino),
+  );
+
+  return seccion?.[1] ?? null;
+}
 
 function crearMarca() {
   return crearElemento(
@@ -26,7 +49,12 @@ function crearMarca() {
         decoding: 'async',
       }),
     ),
-    crearElemento('span', { class: 'marca__texto' }, 'Restaurante los Araucos'),
+    crearElemento(
+      'span',
+      { class: 'marca__texto' },
+      crearElemento('span', {}, 'Restaurante'),
+      crearElemento('span', {}, 'los Araucos'),
+    ),
   );
 }
 
@@ -34,7 +62,7 @@ function crearNavegacion(seccion) {
   return crearElemento(
     'nav',
     { class: 'navegacion', 'aria-label': 'Secciones del restaurante' },
-    SECCIONES.map(([clave, direccion, texto]) =>
+    SECCIONES.map(([clave, direccion, texto, nombreIcono]) =>
       crearElemento(
         'a',
         {
@@ -42,9 +70,107 @@ function crearNavegacion(seccion) {
           href: direccion,
           'aria-current': clave === seccion ? 'page' : null,
         },
-        texto,
+        icono(nombreIcono, { clase: 'navegacion__icono' }),
+        crearElemento('span', { class: 'navegacion__texto' }, texto),
       ),
     ),
+  );
+}
+
+function crearBusqueda() {
+  const entrada = crearElemento('input', {
+    id: 'buscar-seccion',
+    type: 'search',
+    name: 'seccion',
+    list: 'secciones-sistema',
+    placeholder: 'Buscar en el sistema...',
+    'aria-label': 'Buscar una sección del sistema',
+    'aria-describedby': 'estado-busqueda',
+    autocomplete: 'off',
+  });
+  const estado = crearElemento('span', {
+    id: 'estado-busqueda',
+    class: 'solo-lectores-pantalla',
+    'aria-live': 'polite',
+  });
+
+  return crearElemento(
+    'form',
+    {
+      class: 'barra-superior__busqueda',
+      role: 'search',
+      onsubmit: (evento) => {
+        evento.preventDefault();
+        const destino = resolverSeccion(entrada.value);
+
+        if (destino) {
+          globalThis.location.assign(destino);
+          return;
+        }
+
+        estado.textContent = 'Busca Inicio, Mesas, Reservas, Productos o Pedidos.';
+        entrada.setAttribute('aria-invalid', 'true');
+      },
+      oninput: () => {
+        estado.textContent = '';
+        entrada.removeAttribute('aria-invalid');
+      },
+    },
+    icono('buscar', { clase: 'barra-superior__icono' }),
+    entrada,
+    crearElemento(
+      'datalist',
+      { id: 'secciones-sistema' },
+      SECCIONES.map(([, , nombre]) => crearElemento('option', { value: nombre })),
+    ),
+    estado,
+  );
+}
+
+function crearPerfilBarra() {
+  const usuario = usuarioSesion();
+
+  if (!usuario) {
+    return null;
+  }
+
+  const nombre = usuario.nombre || usuario.usuario || 'Usuario';
+  const iniciales = nombre
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((palabra) => palabra[0].toUpperCase())
+    .join('');
+
+  return crearElemento(
+    'div',
+    { class: 'barra-superior__perfil' },
+    crearElemento('span', { class: 'sesion-usuario__avatar', 'aria-hidden': 'true' }, iniciales || 'EC'),
+    crearElemento(
+      'span',
+      { class: 'barra-superior__datos' },
+      crearElemento('strong', {}, nombre),
+      crearElemento('span', {}, usuario.rol || 'usuario'),
+    ),
+  );
+}
+
+function crearAccionesBarra() {
+  return crearElemento(
+    'div',
+    { class: 'barra-superior__acciones' },
+    crearElemento(
+      'a',
+      {
+        class: 'barra-superior__notificaciones',
+        href: 'pedidos.html?estado=pendiente',
+        'aria-label': 'Ver pedidos pendientes',
+        title: 'Ver pedidos pendientes',
+      },
+      icono('notificacion'),
+    ),
+    crearElemento('span', { class: 'barra-superior__separador', 'aria-hidden': 'true' }),
+    crearPerfilBarra(),
   );
 }
 
@@ -64,6 +190,7 @@ function crearSesionUsuario() {
     .join('');
   const boton = crearBoton('Cerrar sesión', {
     variante: 'texto',
+    iconoNombre: 'salir',
     alHacerClic: async () => {
       boton.disabled = true;
 
@@ -82,19 +209,23 @@ function crearSesionUsuario() {
 
   return crearElemento(
     'div',
-    { class: 'sesion-usuario' },
+    { class: 'sidebar__pie' },
     crearElemento(
-      'span',
-      { class: 'sesion-usuario__avatar', 'aria-hidden': 'true' },
-      iniciales || 'EC',
+      'div',
+      { class: 'sesion-usuario' },
+      crearElemento(
+        'span',
+        { class: 'sesion-usuario__avatar', 'aria-hidden': 'true' },
+        iniciales || 'EC',
+      ),
+      crearElemento(
+        'span',
+        { class: 'sesion-usuario__datos' },
+        crearElemento('strong', {}, nombre),
+        crearElemento('span', {}, usuario.rol || 'usuario'),
+      ),
     ),
-    crearElemento(
-      'span',
-      { class: 'sesion-usuario__datos' },
-      crearElemento('strong', {}, nombre),
-      crearElemento('span', {}, usuario.rol || 'usuario'),
-    ),
-    boton,
+    crearElemento('div', { class: 'sidebar__salida' }, boton),
   );
 }
 
@@ -114,16 +245,17 @@ export function iniciarPagina({ seccion, titulo }) {
   cabecera?.classList.add('cabecera');
   cabecera?.replaceChildren(
     crearMarca(),
-    crearElemento(
-      'div',
-      { class: 'cabecera__acciones' },
-      crearNavegacion(seccion),
-      crearSesionUsuario(),
-    ),
+    crearNavegacion(seccion),
+    crearSesionUsuario(),
+  );
+
+  document.getElementById('barra-superior')?.replaceChildren(
+    crearBusqueda(),
+    crearAccionesBarra(),
   );
 
   if (!document.querySelector('.pie')) {
-    document.body.append(crearPie());
+    (document.querySelector('.area-trabajo') ?? document.body).append(crearPie());
   }
 
   return document.getElementById('vista');

@@ -1,9 +1,9 @@
-import { errorServicio } from './componentes.js?v=4';
-import { paginaInicio } from './paginas/inicio.js?v=4';
-import { paginaMesas } from './paginas/mesas.js?v=4';
-import { paginaPedidos } from './paginas/pedidos.js?v=4';
-import { paginaProductos } from './paginas/productos.js?v=4';
-import { paginaReservas } from './paginas/reservas.js?v=4';
+import { errorServicio } from './componentes.js?v=5';
+import { paginaInicio } from './paginas/inicio.js?v=5';
+import { paginaMesas } from './paginas/mesas.js?v=5';
+import { paginaPedidos } from './paginas/pedidos.js?v=5';
+import { paginaProductos } from './paginas/productos.js?v=5';
+import { paginaReservas } from './paginas/reservas.js?v=5';
 import { protegerRuta } from './sesion.js?v=4';
 
 const PAGINAS = {

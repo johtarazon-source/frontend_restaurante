@@ -1,5 +1,5 @@
 import { ApiError } from './api.js?v=4';
-import { icono, notificar } from './componentes.js?v=4';
+import { icono, notificar } from './componentes.js?v=5';
 import { crearElemento } from './utilidades.js?v=4';
 
 let contadorCampos = 0;
