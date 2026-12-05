@@ -437,7 +437,42 @@ h3 {
 }
 
 .alerta {
+  align-items: center;
   margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radio);
+}
+
+.alerta__icono {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  color: inherit;
+  background: rgb(255 255 255 / 70%);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.alerta__icono .icono {
+  width: 20px;
+  height: 20px;
+}
+
+.alerta__contenido {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.alerta__contenido strong {
+  font-size: 0.9rem;
+}
+
+.alerta__contenido > span {
+  color: var(--color-texto);
 }
 
 .alerta--error,
@@ -455,16 +490,21 @@ h3 {
 }
 
 .alerta-flotante {
+  min-height: 82px;
   align-items: center;
-  background: var(--color-papel);
-  border-color: var(--color-borde);
-  box-shadow: var(--sombra-media);
+  gap: 0.85rem;
+  padding: 0.9rem 0.75rem 0.9rem 0.9rem;
+  background: rgb(255 255 255 / 98%);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio);
+  box-shadow: 0 16px 38px rgb(23 36 58 / 16%);
   pointer-events: auto;
   animation: entrar-aviso 220ms ease both;
 }
 
 .alerta-flotante--error {
-  background: #fff8f7;
+  background: #fffafa;
+  border-color: #e5b7b3;
 }
 
 .alerta-flotante--alerta {
@@ -473,14 +513,44 @@ h3 {
   border-color: #ddb18f;
 }
 
-.alerta-flotante .icono {
-  width: 1.2rem;
-  height: 1.2rem;
-  flex: 0 0 auto;
+.alerta-flotante--exito {
+  color: #36563d;
+  background: #fbfefc;
+  border-color: #b8cebc;
 }
 
-.alerta-flotante > span {
+.alerta-flotante__icono {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: currentColor;
+  background: rgb(255 255 255 / 72%);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.alerta-flotante__icono .icono {
+  width: 21px;
+  height: 21px;
+}
+
+.alerta-flotante__contenido {
+  display: grid;
   flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.alerta-flotante__contenido strong {
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.alerta-flotante__contenido > span {
+  color: var(--color-texto);
+  line-height: 1.35;
 }
 
 .alerta-flotante__cerrar {
@@ -941,6 +1011,79 @@ h3 {
 
 .dialogo--confirmacion p {
   color: var(--color-texto-suave);
+}
+
+.dialogo--aviso {
+  width: min(520px, calc(100vw - 2rem));
+  border: 1px solid #e1b7b4;
+  border-top: 4px solid var(--color-peligro);
+}
+
+.dialogo--aviso-exito {
+  border-color: #b7cabd;
+  border-top-color: var(--color-exito);
+}
+
+.dialogo--aviso-alerta {
+  border-color: #dec49e;
+  border-top-color: var(--color-alerta);
+}
+
+.aviso-modal {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  min-height: 190px;
+  margin: 0;
+  padding: 1.6rem;
+}
+
+.aviso-modal__icono {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  place-items: center;
+  color: var(--color-peligro);
+  background: var(--color-peligro-fondo);
+  border: 1px solid #e5b7b3;
+  border-radius: 50%;
+}
+
+.dialogo--aviso-alerta .aviso-modal__icono {
+  color: var(--color-alerta);
+  background: var(--color-alerta-fondo);
+  border-color: #dfc99f;
+}
+
+.dialogo--aviso-exito .aviso-modal__icono {
+  color: var(--color-exito);
+  background: var(--color-exito-fondo);
+  border-color: #b8cebc;
+}
+
+.aviso-modal__icono .icono {
+  width: 54px;
+  height: 54px;
+  stroke-width: 1.8;
+}
+
+.aviso-modal__contenido h2 {
+  margin: 0 0 0.55rem;
+  color: var(--color-noche);
+  font-size: 1.55rem;
+}
+
+.aviso-modal__contenido p {
+  margin: 0;
+  color: var(--color-texto-suave);
+  line-height: 1.55;
+}
+
+.aviso-modal__acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
 }
 
 /* Las confirmaciones destructivas deben distinguirse de las inocuas. */
@@ -1850,6 +1993,37 @@ a.tarjeta-dato:hover {
   .dialogo__contenido {
     max-height: calc(94vh - 8rem);
     padding: 1rem;
+  }
+
+  .dialogo--aviso {
+    width: calc(100vw - 1rem);
+  }
+
+  .aviso-modal {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    min-height: 0;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .aviso-modal__icono {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+  }
+
+  .aviso-modal__icono .icono {
+    width: 44px;
+    height: 44px;
+  }
+
+  .aviso-modal__acciones {
+    justify-content: stretch;
+  }
+
+  .aviso-modal__acciones .boton {
+    width: 100%;
   }
 
   .pie {

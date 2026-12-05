@@ -1,5 +1,5 @@
 import { ApiError } from './api.js?v=4';
-import { icono, notificar } from './componentes.js?v=5';
+import { icono, mostrarAvisoModal, notificar } from './componentes.js?v=6';
 import { crearElemento } from './utilidades.js?v=4';
 
 let contadorCampos = 0;
@@ -202,7 +202,19 @@ export function limpiarErrores(formulario, alerta) {
 }
 
 export function mostrarErrorGeneral(alerta, texto) {
-  alerta.replaceChildren(icono('alerta'), crearElemento('span', {}, texto));
+  alerta.replaceChildren(
+    crearElemento(
+      'span',
+      { class: 'alerta__icono', 'aria-hidden': 'true' },
+      icono('alerta'),
+    ),
+    crearElemento(
+      'span',
+      { class: 'alerta__contenido' },
+      crearElemento('strong', {}, 'Atención'),
+      crearElemento('span', {}, texto),
+    ),
+  );
   alerta.hidden = false;
 
   if (!alerta.hasAttribute('tabindex')) {
@@ -279,10 +291,18 @@ export function manejarEnvio(formulario, alerta, accion, { textoCargando = 'Guar
         const erroresSinCampo = mostrarErrores(formulario, error.fieldErrors);
 
         if (erroresSinCampo.length > 0) {
-          mostrarErrorGeneral(alerta, erroresSinCampo.join(' '));
+          mostrarAvisoModal({
+            titulo: 'Revise la información',
+            mensaje: erroresSinCampo.join(' '),
+            tipo: 'alerta',
+          });
         }
       } else {
-        mostrarErrorGeneral(alerta, error.message);
+        mostrarAvisoModal({
+          titulo: 'No se pudo completar',
+          mensaje: error.message,
+          tipo: 'error',
+        });
       }
     } finally {
       if (boton) {
@@ -365,7 +385,11 @@ export async function ejecutarAccion(accion, recargar = null) {
     notificar(mensaje || 'La operación se completó correctamente.');
   } catch (error) {
     const texto = error instanceof ApiError ? error.message : 'No se pudo completar la operación.';
-    notificar(texto, 'error');
+    mostrarAvisoModal({
+      titulo: 'No se pudo completar',
+      mensaje: texto,
+      tipo: 'error',
+    });
     return false;
   }
 

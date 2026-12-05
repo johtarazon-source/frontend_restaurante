@@ -5,8 +5,8 @@ import {
   icono,
   insignia,
   seccionPanel,
-} from '../componentes.js?v=5';
-import { iniciarPagina, pintarPagina } from '../layout.js?v=5';
+} from '../componentes.js?v=6';
+import { iniciarPagina, pintarPagina } from '../layout.js?v=6';
 import {
   crearElemento,
   esMomentoFuturo,
@@ -309,8 +309,6 @@ function construirPanel(datos) {
         'div',
         { class: 'portada__contenido' },
         crearElemento('span', { class: 'portada__fecha' }, `Turno del ${formatearFecha(hoyIso())}`),
-        crearElemento('h1', {}, 'La casa, en marcha'),
-        crearElemento('p', {}, 'Una lectura rápida de mesas, reservas y cocina para abrir el servicio con criterio.'),
       ),
       crearElemento(
         'div',

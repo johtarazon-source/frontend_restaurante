@@ -82,14 +82,29 @@ export function notificar(mensaje, tipo = 'exito') {
     return;
   }
 
+  const configuracion = tipo === 'error'
+    ? { titulo: 'No se pudo completar', icono: 'error' }
+    : tipo === 'alerta'
+      ? { titulo: 'Atención', icono: 'alerta' }
+      : { titulo: 'Operación completada', icono: 'exito' };
+
   const aviso = crearElemento(
     'div',
     {
       class: `alerta-flotante alerta-flotante--${tipo}`,
       role: tipo === 'error' ? 'alert' : 'status',
     },
-    icono(tipo === 'error' ? 'error' : tipo === 'alerta' ? 'alerta' : 'exito'),
-    crearElemento('span', {}, mensaje),
+    crearElemento(
+      'span',
+      { class: 'alerta-flotante__icono', 'aria-hidden': 'true' },
+      icono(configuracion.icono, { grosor: 2.2 }),
+    ),
+    crearElemento(
+      'div',
+      { class: 'alerta-flotante__contenido' },
+      crearElemento('strong', {}, configuracion.titulo),
+      crearElemento('span', {}, mensaje),
+    ),
     crearElemento(
       'button',
       {
@@ -107,6 +122,41 @@ export function notificar(mensaje, tipo = 'exito') {
   if (tipo !== 'error') {
     setTimeout(() => aviso.remove(), 6_000);
   }
+}
+
+export function mostrarAvisoModal({ titulo = 'Atención', mensaje, tipo = 'alerta', textoBoton = 'Entendido' } = {}) {
+  const tituloId = `aviso-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const iconoNombre = tipo === 'error' ? 'error' : tipo === 'exito' ? 'exito' : 'alerta';
+  const dialogo = crearElemento(
+    'dialog',
+    { class: `dialogo dialogo--aviso dialogo--aviso-${tipo}`, 'aria-labelledby': tituloId },
+    crearElemento(
+      'form',
+      { method: 'dialog', class: 'aviso-modal' },
+      crearElemento(
+        'div',
+        { class: 'aviso-modal__icono', 'aria-hidden': 'true' },
+        icono(iconoNombre, { grosor: 2 }),
+      ),
+      crearElemento(
+        'div',
+        { class: 'aviso-modal__contenido' },
+        crearElemento('h2', { id: tituloId }, titulo),
+        crearElemento('p', {}, mensaje),
+        crearElemento(
+          'div',
+          { class: 'aviso-modal__acciones' },
+          crearElemento('button', { type: 'submit', class: 'boton boton--primario' }, textoBoton),
+        ),
+      ),
+    ),
+  );
+
+  dialogo.addEventListener('close', () => dialogo.remove());
+  document.body.append(dialogo);
+  dialogo.showModal();
+  queueMicrotask(() => dialogo.querySelector('button')?.focus());
+  return dialogo;
 }
 
 export function cabeceraPagina(titulo, descripcion, accion = null) {

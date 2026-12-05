@@ -6,7 +6,7 @@ import {
   insignia,
   notificar,
   tabla,
-} from '../componentes.js?v=5';
+} from '../componentes.js?v=6';
 import {
   alertaGeneral,
   abrirDialogo,
@@ -15,8 +15,8 @@ import {
   confirmar,
   manejarEnvio,
   mostrarErrorGeneral,
-} from '../formularios.js?v=5';
-import { iniciarPagina } from '../layout.js?v=5';
+} from '../formularios.js?v=6';
+import { iniciarPagina } from '../layout.js?v=6';
 import {
   actualizarConsulta,
   crearElemento,

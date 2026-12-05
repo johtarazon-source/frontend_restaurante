@@ -1,4 +1,4 @@
-import { crearBoton, errorServicio, icono, panelCargando } from './componentes.js?v=5';
+import { crearBoton, errorServicio, icono, panelCargando } from './componentes.js?v=6';
 import { cerrarSesion, usuarioSesion } from './sesion.js?v=4';
 import { crearElemento, formatearFecha, hoyIso } from './utilidades.js?v=4';
 
